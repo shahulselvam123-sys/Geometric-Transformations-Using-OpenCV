@@ -1,4 +1,4 @@
-[# Geometric Transformations Using OpenCV
+# Geometric Transformations Using OpenCV
 
 ---
 
@@ -72,106 +72,259 @@ Read the input image in color mode.
 ##  Program
 
 ### Developed By:
-**Name:**RAGUL S
+**Name:** Ragul s
 
-### Register No:212225230222
+**Register No:** 212225230222
 
 ---
+
+## 1. Image Translation
+
+```
+
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = cv2.imread('i1.jpg')
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+h, w = img.shape[:2]
+
+# Translation matrix
+matrix = np.float32([[1, 0, 50],
+                     [0, 1, 80]])
+
+translated = cv2.warpAffine(img, matrix, (w, h))
+
+plt.figure(figsize=(10, 5))
+
+plt.subplot(1, 2, 1)
+plt.imshow(img)
+plt.title("Original Image")
+plt.axis('off')
+
+plt.subplot(1, 2, 2)
+plt.imshow(translated)
+plt.title("Translated Image")
+plt.axis('off')
+
+plt.show()
+
+```
+
+## 2. Image Scaling
+
+```
+
+import cv2
+import matplotlib.pyplot as plt
+
+img = cv2.imread('i1.jpg')
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+# Scaling
+downscaled = cv2.resize(img, None, fx=0.5, fy=0.5)
+upscaled = cv2.resize(img, None, fx=2, fy=2)
+
+plt.figure(figsize=(12, 5))
+
+plt.subplot(1, 3, 1)
+plt.imshow(img)
+plt.title("Original Image")
+plt.axis('off')
+
+plt.subplot(1, 3, 2)
+plt.imshow(downscaled)
+plt.title("Downscaled Image")
+plt.axis('off')
+
+plt.subplot(1, 3, 3)
+plt.imshow(upscaled)
+plt.title("Upscaled Image")
+plt.axis('off')
+
+plt.show()
+
+```
+
+## 3. Image Shearing
+```
+
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = cv2.imread('i1.jpg')
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+h, w = img.shape[:2]
+
+# Horizontal Shearing
+horizontal_matrix = np.float32([[1, 0.5, 0],
+                                [0, 1, 0]])
+
+horizontal = cv2.warpAffine(img, horizontal_matrix, (w, h))
+
+# Vertical Shearing
+vertical_matrix = np.float32([[1, 0, 0],
+                              [0.5, 1, 0]])
+
+vertical = cv2.warpAffine(img, vertical_matrix, (w, h))
+
+plt.figure(figsize=(12, 5))
+
+plt.subplot(1, 3, 1)
+plt.imshow(img)
+plt.title("Original Image")
+plt.axis('off')
+
+plt.subplot(1, 3, 2)
+plt.imshow(horizontal)
+plt.title("Horizontal Shearing")
+plt.axis('off')
+
+plt.subplot(1, 3, 3)
+plt.imshow(vertical)
+plt.title("Vertical Shearing")
+plt.axis('off')
+
+plt.show()
+
+```
+
+## 4. Image Reflection (Flipping)
+
+```
+
+import cv2
+import matplotlib.pyplot as plt
+
+img = cv2.imread('i1.jpg')
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+# Reflection
+horizontal = cv2.flip(img, 1)
+vertical = cv2.flip(img, 0)
+both = cv2.flip(img, -1)
+
+plt.figure(figsize=(12, 5))
+
+plt.subplot(1, 4, 1)
+plt.imshow(img)
+plt.title("Original")
+plt.axis('off')
+
+plt.subplot(1, 4, 2)
+plt.imshow(horizontal)
+plt.title("Horizontal Flip")
+plt.axis('off')
+
+plt.subplot(1, 4, 3)
+plt.imshow(vertical)
+plt.title("Vertical Flip")
+plt.axis('off')
+
+plt.subplot(1, 4, 4)
+plt.imshow(both)
+plt.title("Both Axes Flip")
+plt.axis('off')
+
+plt.show()
+
+```
+
+
+## 5. Image Rotation
+```
+
+import cv2
+import matplotlib.pyplot as plt
+
+img = cv2.imread('i1.jpg')
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+h, w = img.shape[:2]
+
+# Rotation by 45 degrees
+matrix1 = cv2.getRotationMatrix2D((w//2, h//2), 45, 1)
+rotate45 = cv2.warpAffine(img, matrix1, (w, h))
+
+# Rotation by 90 degrees
+matrix2 = cv2.getRotationMatrix2D((w//2, h//2), 90, 1)
+rotate90 = cv2.warpAffine(img, matrix2, (w, h))
+
+plt.figure(figsize=(12, 5))
+
+plt.subplot(1, 3, 1)
+plt.imshow(img)
+plt.title("Original Image")
+plt.axis('off')
+
+plt.subplot(1, 3, 2)
+plt.imshow(rotate45)
+plt.title("Rotation 45 Degrees")
+plt.axis('off')
+
+plt.subplot(1, 3, 3)
+plt.imshow(rotate90)
+plt.title("Rotation 90 Degrees")
+plt.axis('off')
+
+plt.show()
+
+```
+
+
+
 
 ##  Output
 
 ### Image Translation
-```python
-import cv2
-import numpy as np
-import matplotlib.pyplot as plt
-# Step 1: Load the image
-image = cv2.imread('spider.png')  # Load the image from file
-# Display the original image
-plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))  # Convert BGR to RGB for correct display
-plt.title("Original Image")  
-plt.axis('off')
+- Original image is displayed  
+- Translated image (shifted right and down) is displayed  
 
-# Step 2: Image Translation
-tx, ty = 100, 50  # Translation factors (shift by 100 pixels horizontally and 50 vertically)
-M_translation = np.float32([[1, 0, tx], [0, 1, ty]])  # Translation matrix: 
-# [1, 0, tx] - Horizontal shift by tx
-# [0, 1, ty] - Vertical shift by ty
-translated_image = cv2.warpAffine(image, M_translation, (image.shape[1], image.shape[0]))  
-plt.imshow(cv2.cvtColor(translated_image, cv2.COLOR_BGR2RGB))  # Display the translated image
-plt.title("Translated Image")  
-plt.axis('off')
+ <img width="862" height="293" alt="image" src="https://github.com/user-attachments/assets/08ea0f56-285a-48c1-93ab-335b2ad2b492" />
 
-```
-<img width="617" height="423" alt="image" src="https://github.com/user-attachments/assets/9bba3806-9ff7-49bc-b80e-d4ff9f2b6d08" />
-<img width="632" height="422" alt="image" src="https://github.com/user-attachments/assets/a7a2cc05-a9b7-4af6-a8fa-23ce0957d409" />
+
 
 ### Image Scaling
-```
-# Step 3: Image Scaling
-fx, fy = 5.0, 2.0  # Scaling factors (1.5x scaling for both width and height)
-scaled_image = cv2.resize(image, None, fx=fx, fy=fy, interpolation=cv2.INTER_LINEAR)
-# resize: Resize the image by scaling factors fx, fy
-# INTER_LINEAR: Uses bilinear interpolation for resizing
-plt.imshow(cv2.cvtColor(scaled_image, cv2.COLOR_BGR2RGB))  # Display the scaled image
-plt.title("Scaled Image")  # Set title
-plt.axis('off')
-```
-<img width="625" height="220" alt="image" src="https://github.com/user-attachments/assets/2b0e8e56-46b1-4032-a621-10f251e00424" />
+- Original image is displayed  
+- Downscaled image (0.5×) is displayed  
+- Upscaled image (2×) is displayed 
 
+<img width="872" height="217" alt="image" src="https://github.com/user-attachments/assets/f56e9f7e-e9ee-4901-a358-60eb0712295d" />
+ 
 
 ### Image Shearing
-```
-# Step 4: Image Shearing
-shear_matrix = np.float32([[1, 0.5, 0], [0.5, 1, 0]])  # Shearing matrix
-# The matrix shears the image by a factor of 0.5 in both x and y directions
-# [1, 0.5, 0] - Shear along the x-axis (horizontal)
-# [0.5, 1, 0] - Shear along the y-axis (vertical)
-sheared_image = cv2.warpAffine(image, shear_matrix, (image.shape[1], image.shape[0]))
-plt.imshow(cv2.cvtColor(sheared_image, cv2.COLOR_BGR2RGB))  # Display the sheared image
-plt.title("Sheared Image")  # Set title
-plt.axis('off')
-```
-<img width="611" height="416" alt="image" src="https://github.com/user-attachments/assets/6679d483-e021-46fc-9a59-de828ccd7536" />
+- Original image is displayed  
+- Horizontally sheared image is displayed  
+- Vertically sheared image is displayed  
+
+<img width="860" height="210" alt="image" src="https://github.com/user-attachments/assets/025051a4-614e-4938-bc33-d0ea7a081288" />
+
+
 
 ### Image Reflection
-```
-# Step 5: Image Reflection
-reflected_image = cv2.flip(image, 2)  # Flip the image horizontally (1 means horizontal flip)
-# flip: 1 means horizontal flip, 0 would be vertical flip, -1 would flip both axes
-plt.imshow(cv2.cvtColor(reflected_image, cv2.COLOR_BGR2RGB))  # Display the reflected image
-plt.title("Reflected Image")  # Set title
-plt.axis('off')
-```
-<img width="620" height="417" alt="image" src="https://github.com/user-attachments/assets/97d4d131-6d87-45cd-ac51-28aa022c1e61" />
+- Original image is displayed  
+- Horizontally flipped image is displayed  
+- Vertically flipped image is displayed  
+- Both-axis flipped image is displayed  
+
+<img width="853" height="172" alt="image" src="https://github.com/user-attachments/assets/c7d85c92-5841-4129-9fc2-43b918ae9bba" />
+
 
 
 ### Image Rotation
-```
-# Step 6: Image Rotation
-(height, width) = image.shape[:2]  # Get the image height and width
-angle = 45  # Rotation angle in degrees (rotate by 45 degrees)
-center = (width // 2, height // 2)  # Set the center of rotation to the image center
-M_rotation = cv2.getRotationMatrix2D(center, angle, 1)  # Get the rotation matrix
-# getRotationMatrix2D: Takes the center of rotation, angle, and scale factor (1 means no scaling)
-rotated_image = cv2.warpAffine(image, M_rotation, (width, height))  # Apply rotation
-plt.imshow(cv2.cvtColor(rotated_image, cv2.COLOR_BGR2RGB))  # Display the rotated image
-plt.title("Rotated Image")  # Set title
-plt.axis('off')
-```
-<img width="617" height="421" alt="image" src="https://github.com/user-attachments/assets/55164913-db7d-454e-9e53-6363acd41b45" />
+- Original image is displayed  
+- 45° rotated image is displayed  
+- 90° rotated image is displayed  
 
-# Step 7: Image Cropping
-```
-x, y, w, h = 100, 100, 200, 150  # Define the top-left corner (x, y) and the width (w) and height (h) of the crop
-# Cropping the image from coordinates (x, y) to (x+w, y+h)
-cropped_image = image[y:y+h, x:x+w]
-# The crop is performed by slicing the image array in the y and x directions
-plt.imshow(cv2.cvtColor(cropped_image, cv2.COLOR_BGR2RGB))  # Display the cropped image
-plt.title("Cropped Image")  # Set title
-plt.axis('off')
-```
-<img width="610" height="522" alt="image" src="https://github.com/user-attachments/assets/4e5c5415-b13d-469d-a5d7-3a4e5b579bf7" />
+<img width="857" height="201" alt="image" src="https://github.com/user-attachments/assets/4f0e7fef-bab0-45a0-a1bf-b656a6da4390" />
+
+
+
+---
 
 ##  Result
 
